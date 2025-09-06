@@ -1,0 +1,83 @@
+import React, { useEffect, useState } from 'react'
+
+const App = () => {
+  const [num, setNum] = useState(12);
+  const [type, setType] = useState("Linear")
+  const [gradient, setGradient] = useState([])
+
+
+  const getHexColorCode = () => {
+
+    const rgb = 255 * 255 * 255;
+    const random = Math.random() * rgb;
+    const int = Math.floor(random);
+    const hexCode = int.toString(16);
+    const colorHex = hexCode.padStart(6, "0");
+
+    return `#${colorHex}`;
+
+  }
+
+  const generateGradient = () => {
+    const colors = [];
+    for (let i = 0; i < num; i++) {
+
+      const color1 = getHexColorCode();
+      const color2 = getHexColorCode();
+      const angle = Math.floor(Math.random() * 360);
+      const angleString = `${angle}deg`;
+
+
+      colors.push(
+        {
+          gradient: `linear-gradient (${angleString}, ${color1}, ${color2})`,
+        }
+      )
+
+    }
+    setGradient(colors);
+
+  }
+  useEffect(() => {
+
+    generateGradient();
+
+  }, [num])
+
+  return (
+    <div className='min-h-screen bg-whie py-12'>
+
+      <div className='w-9/12 mx-auto'>
+        <div className='flex justify-between  '>
+          <h1 className='text-3xl font-bold'> 🎨 Gradient Generatot {num} {type}</h1>
+          <div className='flex gap-4   '>
+            <input type="text" className='bg-white border border-slate-300 rounded-lg w-[100px] p-2 '
+              placeholder='12'
+              value={num}
+              onChange={(e) => setNum(Number(e.target.value))}
+            />
+            <select value={type} onChange={(e) => setType(e.target.value)} name=" " id="" className='bg-white border border-slate-300 rounded-lg w-[100px] p-2 bg-white border border-slate-300 rounded-lg w-[100px] p-2 '>
+              <option value="linear">Liner</option>
+              <option value="radial">Radial</option>
+            </select>
+          </div>
+        </div>
+
+        <div className='grid grid-cols-4 gap-4'>
+          {gradient.map((item, index) => (
+            <div key={index} className='h-[180px]  rounded-xl relative '
+              style={{ background: item.gradient }}>
+
+              <button className='bg-black/50 hover:bg-black py-1 px-2 text-white rounded absolute bottom-3 right-3 text-[10px]'>copy</button>
+
+            </div>
+          ))
+          }
+        </div>
+      </div>
+
+    </div>
+  )
+}
+
+export default App

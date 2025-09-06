@@ -1,0 +1,26 @@
+import React from 'react'
+
+const App = () => {
+  return (
+    <div className='min-h-screen bg-whie'>
+
+      <div className='w-9/12 mx-auto'>
+        <div className='flex justify-between '>
+          <h1 className='text-3xl font-bold'> 🎨 Gradient Generatot</h1>
+          <div className='flex gap-4   '>
+            <input type="text" className='bg-white border border-slate-300 rounded-lg w-[100px] p-2 '
+              placeholder='12'
+            />
+            <select name=" " id="" className='bg-white border border-slate-300 rounded-lg w-[100px] p-2 bg-white border border-slate-300 rounded-lg w-[100px] p-2 '>
+              <option value="">Liner</option>
+              <option value="">Radial</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  )
+}
+
+export default App

@@ -1,0 +1,20 @@
+import React from 'react'
+
+const App = () => {
+  return (
+    <div className='min-h-screen bg-whie'>
+
+      <div className='w-9/12 mx-auto'>
+        <div className=''>
+          <h1 className='text-3xl font-bold'> 🎨 Gradient Generatot</h1>
+          <div>
+            <input type="text" className='bg-white border-slate-300 rounded-lg ' />
+          </div>
+        </div>
+      </div>
+
+    </div>
+  )
+}
+
+export default App
